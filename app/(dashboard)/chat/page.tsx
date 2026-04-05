@@ -225,7 +225,7 @@ export default function ChatPage() {
                     {message.isNew ? (
                       <WordReveal text={message.content} />
                     ) : (
-                      message.content
+                      <div dangerouslySetInnerHTML={{ __html: renderMarkdown(message.content) }} />
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground/40 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -302,4 +302,11 @@ function getGreeting() {
   if (hour < 12) return 'morning'
   if (hour < 17) return 'afternoon'
   return 'evening'
+}
+
+function renderMarkdown(text: string): string {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/`(.*?)`/g, '<code style="background:rgba(200,169,110,0.1);padding:1px 4px;border-radius:3px;font-family:monospace;font-size:0.85em">$1</code>')
 }
